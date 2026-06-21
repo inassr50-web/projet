@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبر معلوماتك: فقه المعاملات المالية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1B4D3E;
+    --green-mid:#2E6B57;
+    --gold:#C9A227;
+    --gold-light:#E8C766;
+    --cream:#FAF6EC;
+    --sand:#E8DFC4;
+    --ink:#2B2118;
+    --correct:#2E6B57;
+    --wrong:#A4453A;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,162,39,0.10), transparent 60%),
+      var(--cream);
+    font-family:'Tajawal', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 16px 60px;
+  }
+
+  /* ===== Header ===== */
+  .page-header{
+    width:100%;
+    max-width:680px;
+    text-align:center;
+    margin-bottom:18px;
+  }
+
+  .mosque-art{
+    width:160px;
+    margin:0 auto 6px;
+    display:block;
+  }
+
+  .page-header h1{
+    font-family:'Amiri', serif;
+    font-size:clamp(26px, 5vw, 38px);
+    color:var(--green-deep);
+    margin:6px 0 4px;
+    font-weight:700;
+  }
+
+  .page-header .subtitle{
+    color:var(--green-mid);
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:0.5px;
+  }
+
+  /* ===== Card / Frame ===== */
+  .quiz-frame{
+    width:100%;
+    max-width:680px;
+    position:relative;
+    background:#fff;
+    border-radius:28px 28px 14px 14px;
+    box-shadow:0 18px 40px -16px rgba(27,77,62,0.35), 0 0 0 1px rgba(201,162,39,0.25);
+    overflow:hidden;
+  }
+
+  .arch-top{
+    width:100%;
+    display:block;
+    height:auto;
+  }
+
+  .quiz-body{
+    padding:8px 28px 32px;
+  }
+
+  /* progress */
+  .progress-wrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:6px 0 24px;
+  }
+
+  .progress-track{
+    flex:1;
+    height:8px;
+    background:var(--sand);
+    border-radius:999px;
+    overflow:hidden;
+  }
+
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--green-mid), var(--gold));
+    border-radius:999px;
+    transition:width .4s ease;
+    width:0%;
+  }
+
+  .progress-label{
+    font-size:13px;
+    color:var(--green-deep);
+    font-weight:700;
+    white-space:nowrap;
+    min-width:54px;
+    text-align:left;
+  }
+
+  /* question */
+  .q-eyebrow{
+    color:var(--gold);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:1px;
+    margin-bottom:6px;
+  }
+
+  .q-text{
+    font-size:clamp(17px, 3.2vw, 21px);
+    font-weight:700;
+    color:var(--green-deep);
+    line-height:1.7;
+    margin-bottom:22px;
+    min-height:56px;
+  }
+
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:22px;
+  }
+
+  .opt-btn{
+    font-family:inherit;
+    text-align:right;
+    padding:14px 18px;
+    border-radius:14px;
+    border:2px solid var(--sand);
+    background:#FFFDF7;
+    font-size:16px;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color .2s, transform .12s, background .2s;
+    position:relative;
+    line-height:1.5;
+  }
+
+  .opt-btn:hover:not(:disabled){
+    border-color:var(--gold);
+    background:#FFFBEF;
+  }
+
+  .opt-btn:active:not(:disabled){
+    transform:scale(0.98);
+  }
+
+  .opt-btn.correct{
+    border-color:var(--correct);
+    background:#EAF5EF;
+    color:var(--correct);
+    font-weight:700;
+    animation:pop .3s ease;
+  }
+
+  .opt-btn.wrong{
+    border-color:var(--wrong);
+    background:#FBEAE8;
+    color:var(--wrong);
+    font-weight:700;
+    animation:shake .35s ease;
+  }
+
+  .opt-btn:disabled{
+    cursor:default;
+  }
+
+  @keyframes pop{
+    0%{transform:scale(1);}
+    40%{transform:scale(1.03);}
+    100%{transform:scale(1);}
+  }
+
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    75%{transform:translateX(5px);}
+  }
+
+  /* fill-in-the-blank */
+  .blank-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+
+  .blank-input{
+    flex:1;
+    min-width:160px;
+    font-family:inherit;
+    font-size:16px;
+    padding:14px 16px;
+    border-radius:14px;
+    border:2px solid var(--sand);
+    background:#FFFDF7;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s;
+  }
+
+  .blank-input:focus{
+    border-color:var(--gold);
+  }
+
+  .blank-input.correct{
+    border-color:var(--correct);
+    background:#EAF5EF;
+  }
+
+  .blank-input.wrong{
+    border-color:var(--wrong);
+    background:#FBEAE8;
+  }
+
+  .blank-feedback{
+    font-size:14px;
+    font-weight:700;
+    min-height:18px;
+    margin-bottom:4px;
+  }
+
+  .blank-feedback.correct{color:var(--correct);}
+  .blank-feedback.wrong{color:var(--wrong);}
+
+  /* feedback line under options */
+  .explain{
+    background:var(--sand);
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:14px;
+    color:var(--green-deep);
+    margin-bottom:18px;
+    line-height:1.7;
+    display:none;
+  }
+
+  .explain.show{display:block;}
+
+  /* nav buttons */
+  .nav-row{
+    display:flex;
+    justify-content:flex-end;
+  }
+
+  .btn{
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    padding:13px 30px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    transition:transform .15s, box-shadow .2s, opacity .2s;
+  }
+
+  .btn-primary{
+    background:linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color:#fff;
+    box-shadow:0 8px 20px -6px rgba(27,77,62,0.5);
+  }
+
+  .btn-primary:hover:not(:disabled){
+    transform:translateY(-2px);
+  }
+
+  .btn-primary:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+    transform:none;
+  }
+
+  .btn-gold{
+    background:linear-gradient(135deg, var(--gold-light), var(--gold));
+    color:var(--green-deep);
+    box-shadow:0 8px 20px -6px rgba(201,162,39,0.6);
+  }
+
+  .btn-gold:hover{
+    transform:translateY(-2px);
+  }
+
+  /* ===== Result screen ===== */
+  .result-screen{
+    text-align:center;
+    padding:10px 4px 6px;
+  }
+
+  .result-icon{
+    width:110px;
+    margin:0 auto 14px;
+    display:block;
+  }
+
+  .result-title{
+    font-family:'Amiri', serif;
+    font-size:26px;
+    color:var(--green-deep);
+    margin-bottom:6px;
+  }
+
+  .result-score{
+    font-size:48px;
+    font-weight:900;
+    color:var(--gold);
+    margin:10px 0 0;
+    line-height:1;
+  }
+
+  .result-score span{
+    font-size:22px;
+    color:var(--green-deep);
+    font-weight:700;
+  }
+
+  .result-percent{
+    font-size:18px;
+    color:var(--green-mid);
+    font-weight:700;
+    margin:6px 0 18px;
+  }
+
+  .result-message{
+    background:var(--sand);
+    border-radius:16px;
+    padding:18px 20px;
+    font-size:16px;
+    color:var(--ink);
+    line-height:1.8;
+    margin-bottom:24px;
+  }
+
+  .result-message strong{
+    color:var(--green-deep);
+  }
+
+  /* breakdown by axis */
+  .breakdown{
+    text-align:right;
+    background:#FFFDF7;
+    border:1px solid var(--sand);
+    border-radius:16px;
+    padding:16px 18px;
+    margin-bottom:24px;
+  }
+
+  .breakdown h3{
+    font-size:15px;
+    color:var(--green-deep);
+    margin:0 0 10px;
+    font-family:'Amiri', serif;
+  }
+
+  .breakdown-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+    padding:6px 0;
+    border-bottom:1px dashed var(--sand);
+  }
+
+  .breakdown-row:last-child{border-bottom:none;}
+
+  .breakdown-row .tag{
+    color:var(--ink);
+  }
+
+  .breakdown-row .val{
+    color:var(--green-mid);
+    font-weight:700;
+  }
+
+  .retry-row{
+    display:flex;
+    justify-content:center;
+  }
+
+  /* footer */
+  .footer-note{
+    margin-top:22px;
+    font-size:13px;
+    color:var(--green-mid);
+    opacity:0.8;
+    text-align:center;
+  }
+
+  /* responsive */
+  @media (max-width:480px){
+    .quiz-body{padding:6px 18px 26px;}
+    .opt-btn{padding:12px 14px; font-size:15px;}
+    .btn{padding:12px 24px; font-size:15px;}
+    .mosque-art{width:120px;}
+  }
+
+  /* focus visibility for accessibility */
+  .opt-btn:focus-visible,
+  .btn:focus-visible,
+  .blank-input:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <svg class="mosque-art" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="128" rx="90" ry="6" fill="#1B4D3E" opacity="0.08"/>
+    <rect x="20" y="78" width="160" height="44" rx="2" fill="#1B4D3E"/>
+    <rect x="20" y="78" width="160" height="44" rx="2" fill="none" stroke="#C9A227" stroke-width="1.5" opacity="0.5"/>
+    <path d="M55 78 V60 a17 17 0 0 1 34 0 V78 Z" fill="#1B4D3E"/>
+    <path d="M111 78 V60 a17 17 0 0 1 34 0 V78 Z" fill="#1B4D3E"/>
+    <rect x="86" y="50" width="28" height="28" fill="#FAF6EC"/>
+    <path d="M86 50 Q100 30 114 50 Z" fill="#1B4D3E"/>
+    <circle cx="100" cy="24" r="11" fill="#2E6B57"/>
+    <rect x="98" y="6" width="4" height="14" fill="#C9A227"/>
+    <circle cx="100" cy="6" r="4" fill="#C9A227"/>
+    <rect x="10" y="118" width="14" height="14" fill="#2E6B57"/>
+    <rect x="176" y="118" width="14" height="14" fill="#2E6B57"/>
+    <path d="M10 118 L17 108 L24 118 Z" fill="#C9A227"/>
+    <path d="M176 118 L183 108 L190 118 Z" fill="#C9A227"/>
+  </svg>
+  <h1>اختبر معلوماتك</h1>
+  <div class="subtitle">فقه المعاملات المالية: الأحكام والضوابط الشرعية</div>
+</div>
+
+<div class="quiz-frame" id="quizFrame">
+
+  <svg class="arch-top" viewBox="0 0 680 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="680" height="30" fill="#1B4D3E"/>
+    <path d="M0 30 Q340 0 680 30 Z" fill="#FFFFFF"/>
+  </svg>
+
+  <div class="quiz-body">
+
+    <!-- ===== Quiz screen ===== -->
+    <div id="quizScreen">
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">1 / 16</div>
+      </div>
+
+      <div class="q-eyebrow" id="qType">اختيار من متعدد</div>
+      <div class="q-text" id="qText"></div>
+
+      <div class="options" id="optionsWrap"></div>
+
+      <div class="explain" id="explainBox"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-primary" id="nextBtn" disabled>السؤال التالي</button>
+      </div>
+    </div>
+
+    <!-- ===== Result screen ===== -->
+    <div id="resultScreen" style="display:none;">
+      <div class="result-screen">
+        <svg class="result-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#FAF6EC" stroke="#C9A227" stroke-width="3"/>
+          <path d="M30 52 L44 66 L72 36" fill="none" stroke="#1B4D3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="result-title">انتهى الاختبار!</div>
+        <div class="result-score" id="scoreNum">0<span> / 16</span></div>
+        <div class="result-percent" id="percentLabel">0%</div>
+        <div class="result-message" id="resultMessage"></div>
+
+        <div class="breakdown" id="breakdownBox">
+          <h3>تحليل حسب المحور</h3>
+          <div id="breakdownRows"></div>
+        </div>
+
+        <div class="retry-row">
+          <button class="btn btn-gold" id="retryBtn">إعادة المحاولة</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer-note">عدد الأسئلة: 16 — فقه المعاملات المالية في الإسلام</div>
+
+<script>
+const questions = [
+  {
+    type:"mc",
+    axis:"الربا",
+    text:"ما حكم الربا في الشريعة الإسلامية؟",
+    options:["محرّم تحريمًا قطعيًا","مكروه فقط","مباح بشروط","جائز في غير الذهب والفضة"],
+    correct:0,
+    explain:"الربا محرّم تحريمًا قطعيًا بنص القرآن والسنة، ولم يفرّق الشرع فيه بين القليل والكثير."
+  },
+  {
+    type:"tf",
+    axis:"البيع",
+    text:"صح أم خطأ: يجوز بيع الشيء المجهول الصفة أو الكمية إذا رضي الطرفان.",
+    correct:false,
+    explain:"الصحيح أن الجهالة الفاحشة في المبيع تُبطل العقد لأنها تدخل في «الغرر» المنهي عنه، ولو رضي الطرفان."
+  },
+  {
+    type:"mc",
+    axis:"الربا",
+    text:"أي من الآتي يُعدّ من أنواع الربا المحرّمة؟",
+    options:["ربا الفضل والنسيئة","الزيادة في الثمن لقاء الأجل في عقد سلم صحيح","الأرباح الناتجة عن شركة مضاربة","العمولة على خدمة سمسرة حقيقية"],
+    correct:0,
+    explain:"ربا الفضل (التفاضل في الجنس الواحد) وربا النسيئة (التأخير مع الزيادة) من أبرز أنواع الربا المحرّمة شرعًا."
+  },
+  {
+    type:"fill",
+    axis:"البيع",
+    text:"أكمل: من شروط صحة البيع أن يكون المبيع مملوكًا أو مأذونًا فيه، وأن يكون ______ ومحدد المقدار.",
+    accepted:["معلومًا","معلوما","معروفا","معروفًا"],
+    explain:"يشترط في المبيع أن يكون معلومًا للمتعاقدين برؤية أو وصف دقيق، حتى لا يقع الغرر في العقد."
+  },
+  {
+    type:"tf",
+    axis:"الغرر والميسر",
+    text:"صح أم خطأ: يجوز عقد البيع إذا كان مآله مجهولًا تمامًا، كبيع «حصاد ما تخرجه الأرض» دون تحديد.",
+    correct:false,
+    explain:"هذا من بيوع الغرر المنهي عنها، لأن النتيجة مجهولة كليًا، وقد نهى النبي صلى الله عليه وسلم عن بيع الغرر."
+  },
+  {
+    type:"mc",
+    axis:"الغرر والميسر",
+    text:"ما الفرق الجوهري بين البيع المشروع والقمار (الميسر)؟",
+    options:["وجود مقابل حقيقي معلوم للطرفين في البيع، وغياب ذلك في القمار","البيع دائمًا نقدي والقمار دائمًا بالتقسيط","البيع يحتاج شاهدين والقمار لا يحتاج","لا فرق بينهما إذا اتفق الطرفان"],
+    correct:0,
+    explain:"البيع المشروع يقوم على مقابل حقيقي معلوم يستفيد منه الطرفان، أما الميسر فهو كسب يعتمد على الحظ الصرف دون عوض حقيقي."
+  },
+  {
+    type:"mc",
+    axis:"عقود المشاركة",
+    text:"في عقد المضاربة (القراض)، كيف يتم توزيع الخسارة بين رب المال والعامل؟",
+    options:["يتحملها رب المال وحده ما لم يتعدّ العامل أو يفرّط","يتحملها العامل وحده","تُقسّم بينهما مناصفة دائمًا","لا تُوزَّع أصلًا لأن المضاربة لا تخسر"],
+    correct:0,
+    explain:"في المضاربة الشرعية، الخسارة المالية يتحملها رب المال لأنه صاحب رأس المال، أما العامل فيخسر جهده وعمله، إلا إن ثبت تقصيره أو تعدّيه."
+  },
+  {
+    type:"tf",
+    axis:"عقود المشاركة",
+    text:"صح أم خطأ: يجوز في عقد المضاربة أن يشترط رب المال لنفسه مبلغًا ثابتًا من الربح بدل النسبة المئوية.",
+    correct:false,
+    explain:"لا يجوز ذلك، لأن من شرط صحة المضاربة أن يكون الربح نسبة شائعة (كالنصف أو الثلث) من الربح الناتج فعلًا، لا مبلغًا ثابتًا مقطوعًا."
+  },
+  {
+    type:"mc",
+    axis:"عقود البيع الخاصة",
+    text:"عقد «السلم» في الفقه الإسلامي يُقصد به:",
+    options:["بيع شيء موصوف في الذمة بثمن مقبوض حالًا، يُسلَّم لاحقًا","بيع نقد بنقد متفاضلًا","استئجار عامل بأجرة مؤجلة","رهن عين مقابل دين"],
+    correct:0,
+    explain:"السلم هو بيع موصوف في الذمة (كمحصول زراعي) بثمن يُدفع فورًا، على أن يُسلَّم المبيع في أجل محدد، وهو رخصة شرعية لتمويل المنتجين."
+  },
+  {
+    type:"fill",
+    axis:"عقود البيع الخاصة",
+    text:"أكمل: عقد «الإجارة» هو تمليك ______ معلومة بعوض، كاستئجار سكن أو خدمة عامل.",
+    accepted:["منفعة","منفعه"],
+    explain:"الإجارة عقد على تمليك المنفعة المعلومة (لا العين نفسها) بعوض معلوم، خلافًا للبيع الذي يكون على الأعيان."
+  },
+  {
+    type:"mc",
+    axis:"الضوابط العامة",
+    text:"أي من الشروط التالية ليس من ضوابط المعاملات المالية المشروعة؟",
+    options:["تحقيق الربح بأي وسيلة تحقق الرضا بين الطرفين دون قيد","الخلو من الربا","الخلو من الغرر الفاحش","الخلو من الظلم والغش"],
+    correct:0,
+    explain:"الرضا بين الطرفين شرط لازم لكنه غير كافٍ وحده؛ فلا يجوز التعامل بالربا أو الغرر أو الظلم حتى لو رضي الطرفان، لأن هذه الموانع شرعية لا تسقط بالتراضي."
+  },
+  {
+    type:"tf",
+    axis:"الضوابط العامة",
+    text:"صح أم خطأ: من مقاصد الشريعة في المعاملات المالية حفظ المال وتداوله بطرق مشروعة تحقق العدل بين الناس.",
+    correct:true,
+    explain:"نعم، فالشريعة جاءت لحفظ المال من الضياع والظلم، وتنظيم تداوله بما يحقق المصلحة والعدل بين المتعاقدين."
+  },
+  {
+    type:"mc",
+    axis:"الديون والرهن",
+    text:"ما الحكم الشرعي لكتابة الدين وتوثيقه بين الدائن والمدين؟",
+    options:["مستحب توثيقه، وقد ورد الأمر بذلك في القرآن لحفظ الحقوق","محرّم لأنه يدل على عدم الثقة","واجب فقط في الديون الصغيرة","لا يجوز توثيقه إلا بحضور قاضٍ"],
+    affected:true,
+    correct:0,
+    explain:"أمر الله تعالى بكتابة الدين في سورة البقرة حفظًا للحقوق ودرءًا للنزاع بين الناس، وهذا من ضوابط المعاملات المالية المنظمة."
+  },
+  {
+    type:"fill",
+    axis:"الديون والرهن",
+    text:"أكمل: «الرهن» هو توثيق دين بعين يمكن استيفاء الدَّين أو بعضه من ______ عند تعذّر السداد.",
+    accepted:["ثمنها","قيمتها","ثمنه"],
+    explain:"الرهن وسيلة لتوثيق الدين بحبس عين عند الدائن، يستوفي منها حقه أو جزءًا منه ببيعها إن تعذّر السداد، حماية لحقه."
+  },
+  {
+    type:"mc",
+    axis:"البيوع المعاصرة",
+    text:"ما الموقف الشرعي السليم عند التعامل مع منتج مالي معاصر غير مألوف (كبعض صيغ البطاقات أو الاستثمارات)؟",
+    options:["الرجوع لأهل العلم والمتخصصين في الفقه المالي قبل الدخول فيه","الحكم عليه بالجواز لأنه منتشر بين الناس","تحريمه مباشرة لأنه جديد","تجاهل السؤال عن حكمه والاستمرار فيه"],
+    correct:0,
+    explain:"الأصل عند الاشتباه في حكم معاملة مالية معاصرة هو سؤال أهل العلم المتخصصين في الفقه المالي المعاصر، حتى لا يقع المرء في محرّم وهو لا يشعر."
+  },
+  {
+    type:"mc",
+    axis:"تطبيق عملي",
+    text:"اشترى شخص سلعة بالتقسيط بسعر أعلى من سعرها النقدي، واتفق الطرفان على السعر والأجل من البداية دون زيادة عند التأخر لاحقًا. ما حكم هذه المعاملة؟",
+    options:["جائزة، لأنها بيع بثمن مؤجل معلوم اتفق عليه الطرفان من البداية","محرّمة لأنها تشبه الربا في كل الأحوال","جائزة فقط إذا كانت الزيادة بسيطة","تحتاج إذن المحكمة لتكون جائزة"],
+    correct:0,
+    explain:"بيع التقسيط بثمن مؤجل أعلى من النقدي جائز إذا اتُّفق على السعر والأجل ابتداءً دون ربط الزيادة بتأخر السداد لاحقًا، فهو من باب البيع المؤجل المشروع لا الربا."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let axisStats = {};
+
+const quizScreen = document.getElementById('quizScreen');
+const resultScreen = document.getElementById('resultScreen');
+const qText = document.getElementById('qText');
+const qType = document.getElementById('qType');
+const optionsWrap = document.getElementById('optionsWrap');
+const explainBox = document.getElementById('explainBox');
+const nextBtn = document.getElementById('nextBtn');
+const progressFill = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+
+const typeLabels = {mc:"اختيار من متعدد", tf:"صح أو خطأ", fill:"أكمل الفراغ"};
+
+function renderQuestion(){
+  answered = false;
+  nextBtn.disabled = true;
+  nextBtn.textContent = current === questions.length-1 ? "عرض النتيجة" : "السؤال التالي";
+  explainBox.classList.remove('show');
+  explainBox.textContent = "";
+
+  const q = questions[current];
+  qType.textContent = typeLabels[q.type] + " — " + q.axis;
+  qText.textContent = q.text;
+  optionsWrap.innerHTML = "";
+
+  progressFill.style.width = ((current)/questions.length*100) + "%";
+  progressLabel.textContent = (current+1) + " / " + questions.length;
+
+  if(q.type === "mc"){
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = "opt-btn";
+      btn.textContent = opt;
+      btn.addEventListener('click', () => selectOption(btn, idx, q));
+      optionsWrap.appendChild(btn);
+    });
+  } else if(q.type === "tf"){
+    [["صحيح", true], ["خطأ", false]].forEach(([label, val]) => {
+      const btn = document.createElement('button');
+      btn.className = "opt-btn";
+      btn.textContent = label;
+      btn.addEventListener('click', () => selectTF(btn, val, q));
+      optionsWrap.appendChild(btn);
+    });
+  } else if(q.type === "fill"){
+    const row = document.createElement('div');
+    row.className = "blank-row";
+    const input = document.createElement('input');
+    input.className = "blank-input";
+    input.type = "text";
+    input.placeholder = "اكتب إجابتك هنا...";
+    const submitBtn = document.createElement('button');
+    submitBtn.className = "btn btn-primary";
+    submitBtn.textContent = "تحقق";
+    submitBtn.style.padding = "12px 22px";
+    row.appendChild(input);
+    row.appendChild(submitBtn);
+    optionsWrap.appendChild(row);
+
+    const feedback = document.createElement('div');
+    feedback.className = "blank-feedback";
+    optionsWrap.appendChild(feedback);
+
+    function checkFill(){
+      if(answered) return;
+      const val = input.value.trim();
+      if(val === "") return;
+      answered = true;
+      const isCorrect = q.accepted.some(a => normalizeAr(a) === normalizeAr(val));
+      input.disabled = true;
+      submitBtn.disabled = true;
+      recordAxis(q.axis, isCorrect);
+      if(isCorrect){
+        input.classList.add('correct');
+        feedback.textContent = "إجابة صحيحة! ✓";
+        feedback.classList.add('correct');
+        score++;
+      } else {
+        input.classList.add('wrong');
+        feedback.textContent = "الإجابة الصحيحة: " + q.accepted[0];
+        feedback.classList.add('wrong');
+      }
+      showExplain(q);
+      nextBtn.disabled = false;
+    }
+
+    submitBtn.addEventListener('click', checkFill);
+    input.addEventListener('keydown', e => { if(e.key === "Enter") checkFill(); });
+  }
+}
+
+function normalizeAr(s){
+  return s.replace(/[إأآا]/g,"ا").replace(/ة/g,"ه").replace(/[ًٌٍَُِّْـ]/g,"").trim().toLowerCase();
+}
+
+function recordAxis(axis, isCorrect){
+  if(!axisStats[axis]) axisStats[axis] = {correct:0, total:0};
+  axisStats[axis].total++;
+  if(isCorrect) axisStats[axis].correct++;
+}
+
+function selectOption(btn, idx, q){
+  if(answered) return;
+  answered = true;
+  const allBtns = optionsWrap.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const isCorrect = idx === q.correct;
+  recordAxis(q.axis, isCorrect);
+
+  if(isCorrect){
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.correct].classList.add('correct');
+  }
+  showExplain(q);
+  nextBtn.disabled = false;
+}
+
+function selectTF(btn, val, q){
+  if(answered) return;
+  answered = true;
+  const allBtns = optionsWrap.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const correctIdx = q.correct ? 0 : 1;
+  const isCorrect = val === q.correct;
+  recordAxis(q.axis, isCorrect);
+
+  if(isCorrect){
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[correctIdx].classList.add('correct');
+  }
+  showExplain(q);
+  nextBtn.disabled = false;
+}
+
+function showExplain(q){
+  explainBox.textContent = q.explain;
+  explainBox.classList.add('show');
+}
+
+nextBtn.addEventListener('click', () => {
+  if(current === questions.length - 1){
+    showResult();
+  } else {
+    current++;
+    renderQuestion();
+  }
+});
+
+function showResult(){
+  progressFill.style.width = "100%";
+  quizScreen.style.display = "none";
+  resultScreen.style.display = "block";
+
+  document.getElementById('scoreNum').innerHTML = score + "<span> / " + questions.length + "</span>";
+  const percent = Math.round((score/questions.length)*100);
+  document.getElementById('percentLabel').textContent = "نسبة النجاح: " + percent + "%";
+
+  let message = "";
+  if(percent >= 85){
+    message = "<strong>ما شاء الله!</strong> إجاباتك تعكس فهمًا متينًا لضوابط المعاملات المالية في الشريعة. استمر في تعميق هذا العلم النافع.";
+  } else if(percent >= 60){
+    message = "<strong>أحسنت!</strong> نتيجة جيدة تدل على متابعتك للدرس. راجع المحاور التي أخطأت فيها أدناه لتزداد ضبطًا للأحكام.";
+  } else {
+    message = "<strong>لا بأس، حاول مرة أخرى!</strong> فقه المعاملات المالية يحتاج تكرارًا ومراجعة، وإعادة المحاولة ستثبّت الضوابط الشرعية في ذهنك.";
+  }
+  document.getElementById('resultMessage').innerHTML = message;
+
+  const breakdownRows = document.getElementById('breakdownRows');
+  breakdownRows.innerHTML = "";
+  Object.keys(axisStats).forEach(axis => {
+    const stat = axisStats[axis];
+    const row = document.createElement('div');
+    row.className = "breakdown-row";
+    row.innerHTML = `<span class="tag">${axis}</span><span class="val">${stat.correct} / ${stat.total}</span>`;
+    breakdownRows.appendChild(row);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', () => {
+  current = 0;
+  score = 0;
+  axisStats = {};
+  resultScreen.style.display = "none";
+  quizScreen.style.display = "block";
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
+
+</body>
+</html>
